@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;600;700;800&display=swap');
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#f0fdf9,#fffdf4 40%,#fdf6e9);
+  color:#1e293b;
+  min-height:100vh;
+}
+.arab{
+  font-family:'Amiri',serif;
+  direction:rtl;
+  line-height:2;
+}
+@keyframes naik{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.naik{animation:naik .6s ease both}
+.kepala-web{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(90deg,#022c22,#064e3b,#047857);
+  color:#fff;
+  box-shadow:0 6px 18px rgba(0,0,0,.2);
+}
+.kepala-web a{color:#fff}
+.menu-bab{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:10px 12px;
+  scrollbar-width:none;
+}
+.menu-bab::-webkit-scrollbar{display:none}
+.menu-bab a{
+  white-space:nowrap;
+  background:rgba(255,255,255,.14);
+  padding:6px 14px;border-radius:999px;
+  font-size:13px;font-weight:700;
+}
+.menu-bab a.aktif{background:#fbbf24;color:#064e3b}
+.kaki-web{
+  text-align:center;color:#64748b;
+  font-size:13px;padding:28px 16px 40px;
+}
+.tabel{
+  width:100%;border-collapse:separate;border-spacing:0;
+  overflow:hidden;border-radius:1rem;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  background:#fff;font-size:14px;
+}
+.tabel th{
+  background:#047857;color:#fff;
+  padding:10px 12px;text-align:left;
+}
+.tabel td{
+  padding:10px 12px;
+  border-top:1px solid #e7f0ea;
+  vertical-align:top;
+}
+.tabel tr:nth-child(even) td{background:#f0fdf9}
