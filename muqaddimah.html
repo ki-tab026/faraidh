@@ -6,14 +6,18 @@
 <title>Muqaddimah | Faraidh</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 .poster{border-radius:2rem;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.18);background:#fffdf4;border:3px solid #f3e5c3}
 .kepala{position:relative;text-align:center;color:#fff;padding:36px 16px 30px;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.25),transparent 40%),linear-gradient(135deg,#064e3b,#059669 55%,#0d9488)}
 .kepala::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:#fffdf4;border-radius:50% 50% 0 0/100% 100% 0 0}
 .judul-putih{display:inline-block;background:#fff8e7;color:#064e3b;border-radius:1.4rem;padding:10px 26px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.kotak{background:#fff;border-radius:1.6rem;padding:20px;box-shadow:0 10px 24px rgba(0,0,0,.08);border-top:5px solid #059669}
-.kotak h2{font-weight:800;font-size:18px;color:#064e3b;margin-bottom:10px}
+details.kotak{background:#fff;border-radius:1.6rem;box-shadow:0 10px 24px rgba(0,0,0,.08);border-top:5px solid #059669;overflow:hidden}
+details.kotak summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:800;font-size:17px;color:#064e3b;display:flex;align-items:center;gap:10px}
+details.kotak summary::-webkit-details-marker{display:none}
+details.kotak summary .panah{margin-left:auto;background:#ecfdf5;color:#059669;width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:.25s;flex:none}
+details.kotak[open] summary .panah{transform:rotate(180deg);background:#059669;color:#fff}
+.isi{padding:0 20px 20px}
 .teks-arab{background:#f0fdf9;border:2px dashed #6ee7b7;border-radius:1.2rem;padding:16px;text-align:center}
 .terjemah{background:#fffbeb;border:2px dashed #fcd34d;border-radius:1.2rem;padding:16px}
 .contoh{background:#eff6ff;border:2px dashed #93c5fd;border-radius:1.2rem;padding:16px}
@@ -33,54 +37,64 @@
 <h1 class="font-extrabold text-2xl sm:text-4xl tracking-wide">MUQADDIMAH</h1>
 <p class="font-semibold text-slate-600">Pengertian dan keutamaan ilmu faraidh</p>
 </div>
-<p class="relative z-10 inline-block bg-emerald-800 text-white text-xs sm:text-sm font-bold px-5 py-1.5 rounded-full mt-4 shadow">AWAL KITAB</p>
+<p class="relative z-10 inline-block bg-emerald-800 text-white text-xs sm:text-sm font-bold px-5 py-1.5 rounded-full mt-4 shadow">KLIK UNTUK MEMBUKA KETERANGAN</p>
 </div>
-<div class="p-4 sm:p-6 space-y-5">
+<div class="p-4 sm:p-6 space-y-4">
 
-<div class="kotak">
-<h2><i class="fa-solid fa-book text-emerald-600"></i> Teks Kitab</h2>
+<details class="kotak" open>
+<summary><i class="fa-solid fa-book text-emerald-600"></i> Teks Kitab <span class="panah"><i class="fa-solid fa-chevron-down"></i></span></summary>
+<div class="isi">
 <div class="teks-arab"><p class="arab text-2xl sm:text-3xl">عِلْمُ الْفَرَائِضِ: هُوَ الْفِقْهُ الْمُتَعَلِّقُ بِالْإِرْثِ، وَمَعْرِفَةُ الْحِسَابِ الْمُوصِلِ إِلَى مَعْرِفَةِ ذَلِكَ، وَمَعْرِفَةُ قَدْرِ الْوَاجِبِ مِنَ التَّرِكَةِ لِكُلِّ ذِي حَقٍّ</p></div>
 <div class="terjemah mt-3"><p><strong>Terjemah:</strong> Ilmu faraidh ialah ilmu fiqih yang berhubungan dengan waris, mengetahui hitungan yang mengantarkan kepada pengetahuan itu, dan mengetahui kadar yang wajib dari tirkah untuk setiap orang yang berhak.</p></div>
 </div>
+</details>
 
-<div class="kotak">
-<h2><i class="fa-solid fa-lightbulb text-amber-500"></i> Penjelasan Gampang</h2>
+<details class="kotak">
+<summary><i class="fa-solid fa-lightbulb text-amber-500"></i> Penjelasan Gampang <span class="panah"><i class="fa-solid fa-chevron-down"></i></span></summary>
+<div class="isi">
 <p>Ilmu faraidh itu gabungan <strong>dua ilmu</strong>:</p>
 <p class="mt-2"><strong>1. Fiqih warisnya</strong>, siapa saja yang berhak dapat waris dan berapa bagiannya. Misalnya istri dapat 1/8 kalau ada anak.</p>
 <p class="mt-2"><strong>2. Hitungannya</strong>, cara membagi harta supaya tiap orang dapat sesuai bagiannya. Misalnya harta 24 juta, istri 1/8 berarti 3 juta.</p>
 <p class="mt-2">Jadi belajar faraidh tidak cukup tahu hukumnya saja, harus bisa menghitungnya juga.</p>
 </div>
+</details>
 
-<div class="kotak">
-<h2><i class="fa-solid fa-list text-sky-600"></i> Sepuluh Hal tentang Ilmu Faraidh</h2>
+<details class="kotak">
+<summary><i class="fa-solid fa-list text-sky-600"></i> Sepuluh Hal tentang Faraidh <span class="panah"><i class="fa-solid fa-chevron-down"></i></span></summary>
+<div class="isi">
 <table class="tabel">
 <tr><th>Hal</th><th>Penjelasan</th></tr>
-<tr><td><strong>Pengertian</strong></td><td>Fiqih waris dan hitungannya, seperti teks di atas</td></tr>
+<tr><td><strong>Pengertian</strong></td><td>Fiqih waris dan hitungannya</td></tr>
 <tr><td><strong>Pokok bahasan</strong></td><td>Tirkah, harta peninggalan, dari sisi cara membaginya</td></tr>
 <tr><td><strong>Yang menetapkan</strong></td><td>Allah sendiri, Dia yang menentukan siapa yang mewarisi dan berapa bagiannya</td></tr>
-<tr><td><strong>Hukumnya</strong></td><td>Mengamalkannya wajib saat ada pewarisan. Belajarnya fardhu 'ain bagi orang yang akan membagi waris, fardhu kifayah bagi yang lain</td></tr>
-<tr><td><strong>Keutamaannya</strong></td><td>Disebut setengah ilmu, Allah sendiri yang mengurus pembagiannya, Nabi memerintahkan belajar dan mengajarkannya</td></tr>
+<tr><td><strong>Hukumnya</strong></td><td>Mengamalkannya wajib saat ada pewarisan. Belajarnya fardhu 'ain bagi yang akan membagi waris, fardhu kifayah bagi yang lain</td></tr>
+<tr><td><strong>Keutamaannya</strong></td><td>Disebut setengah ilmu, Allah sendiri yang mengurus pembagiannya</td></tr>
 <tr><td><strong>Tujuannya</strong></td><td>Menyampaikan hak kepada yang berhak dari tirkah</td></tr>
 <tr><td><strong>Manfaatnya</strong></td><td>Bisa menentukan bagian tiap ahli waris</td></tr>
 <tr><td><strong>Sumbernya</strong></td><td>Al-Qur'an, sunnah, ijma' sahabat, dan ijtihad mereka</td></tr>
-<tr><td><strong>Namanya</strong></td><td>Disebut ilmu faraidh karena kebanyakan waris dengan bagian yang ditentukan, disebut juga ilmu mawarits</td></tr>
+<tr><td><strong>Namanya</strong></td><td>Disebut faraidh karena kebanyakan waris dengan bagian yang ditentukan, disebut juga ilmu mawarits</td></tr>
 <tr><td><strong>Kedudukannya</strong></td><td>Termasuk ilmu syariat, bagian dari ilmu fiqih</td></tr>
 </table>
 </div>
+</details>
 
-<div class="kotak">
-<h2><i class="fa-solid fa-star text-amber-500"></i> Kenapa Disebut Setengah Ilmu?</h2>
+<details class="kotak">
+<summary><i class="fa-solid fa-star text-amber-500"></i> Kenapa Disebut Setengah Ilmu? <span class="panah"><i class="fa-solid fa-chevron-down"></i></span></summary>
+<div class="isi">
 <div class="teks-arab"><p class="arab text-2xl sm:text-3xl">تَعَلَّمُوا الْفَرَائِضَ وَعَلِّمُوهَا النَّاسَ، فَإِنَّهَا نِصْفُ الْعِلْمِ</p></div>
 <div class="terjemah mt-3"><p><strong>Artinya:</strong> Belajarlah ilmu faraidh dan ajarkanlah kepada manusia, karena ia adalah setengah ilmu.</p></div>
-<p class="mt-3">Maksud setengah ilmu, kata para ulama: manusia itu ada dua keadaan, <strong>hidup dan mati</strong>. Ilmu lain mengurus keadaan hidup, ilmu faraidh mengurus keadaan sesudah mati. Ada juga yang bilang karena faraidh itu yang pertama kali diangkat dari umat ini.</p>
+<p class="mt-3">Maksudnya, kata para ulama: manusia itu ada dua keadaan, <strong>hidup dan mati</strong>. Ilmu lain mengurus keadaan hidup, ilmu faraidh mengurus keadaan sesudah mati. Ada juga yang bilang karena faraidh yang pertama kali diangkat dari umat ini.</p>
 </div>
+</details>
 
-<div class="kotak">
-<h2><i class="fa-solid fa-scale-balanced text-violet-600"></i> Pengertian Waris</h2>
+<details class="kotak">
+<summary><i class="fa-solid fa-scale-balanced text-violet-600"></i> Pengertian Waris <span class="panah"><i class="fa-solid fa-chevron-down"></i></span></summary>
+<div class="isi">
 <div class="teks-arab"><p class="arab text-2xl sm:text-3xl">الْإِرْثُ: حَقٌّ قَابِلٌ لِلتَّجَزُّؤِ، يَثْبُتُ لِمُسْتَحِقٍّ بَعْدَ مَوْتِ مَنْ كَانَ لَهُ ذَلِكَ، لِقَرَابَةٍ بَيْنَهُمَا أَوْ نَحْوِهَا كَالزَّوْجِيَّةِ وَالْوَلَاءِ</p></div>
 <div class="terjemah mt-3"><p><strong>Terjemah:</strong> Waris ialah hak yang bisa dibagi-bagi, tetap bagi yang berhak sesudah matinya orang yang memiliki hak itu, karena kekerabatan di antara keduanya atau yang semisalnya, seperti pernikahan dan wala'.</p></div>
-<div class="contoh mt-3"><p><strong>Contohnya:</strong> Ayah meninggal meninggalkan rumah dan uang. Rumah dan uang itu bisa dibagi, haknya pindah ke anak-anaknya karena mereka kerabatnya. Istri juga dapat karena sebab pernikahan, bukan kekerabatan.</p></div>
+<div class="contoh mt-3"><p><strong>Contohnya:</strong> Ayah meninggal meninggalkan rumah dan uang. Haknya pindah ke anak-anaknya karena mereka kerabatnya. Istri juga dapat karena sebab pernikahan, bukan kekerabatan.</p></div>
 </div>
+</details>
 
 <div class="ingat"><p><strong><i class="fa-solid fa-thumbtack text-pink-500"></i> Ingat ini:</strong> Faraidh = fiqih waris + hitungan. Allah sendiri yang menentukan bagiannya, makanya tidak boleh diganti dengan adat atau kesepakatan yang menyalahi syariat.</p></div>
 
