@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Waris | Faraidh</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+.poster{border-radius:2rem;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.18);background:#fffdf4;border:3px solid #f3e5c3}
+.kepala{position:relative;text-align:center;color:#fff;padding:36px 16px 30px;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.25),transparent 40%),linear-gradient(135deg,#134e4a,#0d9488 55%,#16a34a)}
+.kepala::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:#fffdf4;border-radius:50% 50% 0 0/100% 100% 0 0}
+.judul-putih{display:inline-block;background:#fff8e7;color:#134e4a;border-radius:1.4rem;padding:10px 26px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.kotak{background:#fff;border-radius:1.6rem;box-shadow:0 10px 24px rgba(0,0,0,.08);border-top:5px solid #0d9488;padding:20px}
+.baris{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #e2e8f0}
+.baris label{flex:1;font-weight:600;color:#334155}
+.baris input{width:76px;text-align:center;font-weight:800;font-size:17px;border:2px solid #99f6e4;border-radius:999px;padding:7px 4px;background:#f0fdfa}
+.pilih{display:flex;gap:10px}
+.pilih button{flex:1;padding:14px;border-radius:999px;font-weight:800;background:#e2e8f0;color:#475569}
+.pilih button.aktif{background:#0d9488;color:#fff;box-shadow:0 10px 20px rgba(13,148,136,.35)}
+.tabel th{background:#0d9488}
+.ingat{background:#fffbeb;border:2px dashed #fcd34d;border-radius:1.2rem;padding:16px}
+</style>
+</head>
+<body data-halaman="kalkulator">
+<div id="kepala-web"></div>
+<main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 space-y-5">
+<div class="poster naik">
+<div class="kepala">
+<p class="text-amber-300 text-sm">✦ <i class="fa-solid fa-calculator"></i> ✦</p>
+<p class="arab text-6xl sm:text-7xl font-bold text-amber-200" style="text-shadow:0 3px 0 rgba(0,0,0,.25)">الْحَاسِبَةُ</p>
+<div class="judul-putih mt-2">
+<h1 class="font-extrabold text-2xl sm:text-4xl tracking-wide">KALKULATOR WARIS</h1>
+<p class="font-semibold text-slate-600">Isi ahli warisnya, keluar bagiannya</p>
+</div>
+</div>
+<div class="p-4 sm:p-6 space-y-4">
+
+<div class="kotak">
+<h2 class="font-extrabold text-lg text-teal-900 mb-3">1. Mayitnya siapa?</h2>
+<div class="pilih">
+<button id="btnL" class="aktif" onclick="pilihMayit('L')"><i class="fa-solid fa-person"></i> Laki-laki</button>
+<button id="btnP" onclick="pilihMayit('P')"><i class="fa-solid fa-person-dress"></i> Perempuan</button>
+</div>
+<div class="baris mt-3"><label id="labelPasangan">Jumlah istri</label><input type="number" id="pasangan" value="1" min="0" max="4"></div>
+<div class="baris"><label>Harta yang dibagi (Rp)</label><input type="number" id="harta" value="120000000" min="0" style="width:150px"></div>
+<p class="text-sm text-slate-500 mt-2">Harta ini sesudah biaya jenazah, hutang, dan wasiat.</p>
+</div>
+
+<div class="kotak">
+<h2 class="font-extrabold text-lg text-teal-900 mb-2">2. Meninggalkan siapa saja?</h2>
+<p class="text-sm text-slate-500 mb-2">Isi jumlahnya, yang tidak ada biarkan 0.</p>
+<div id="daftar"></div>
+</div>
+
+<button onclick="hitung()" class="w-full bg-gradient-to-r from-teal-600 to-green-600 text-white font-extrabold text-lg py-4 rounded-full shadow-lg"><i class="fa-solid fa-calculator"></i> HITUNG SEKARANG</button>
+
+<div class="kotak" id="hasilKotak" style="display:none">
+<h2 class="font-extrabold text-lg text-teal-900 mb-3">Hasilnya</h2>
+<div id="hasil"></div>
+</div>
+
+<div class="ingat"><p><strong><i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Catatan:</strong> Kalkulator ini untuk belajar. Kasus kakek bersama saudara, dzawil arham, dan ahli waris yang hilang atau belum lahir tidak dihitung di sini. Untuk pembagian sungguhan, tetap tanyakan kepada ahlinya.</p></div>
+
+</div>
+</div>
+<div style="display:flex;gap:12px">
+<a href="index.html" style="flex:1;text-align:center;font-weight:800;padding:14px;border-radius:999px;color:#fff;background:#64748b">Beranda</a>
+<a href="latihan.html" style="flex:1;text-align:center;font-weight:800;padding:14px;border-radius:999px;color:#fff;background:linear-gradient(90deg,#0d9488,#16a34a)">Latihan Soal</a>
+</div>
+</main>
+<div id="kaki-web"></div>
+<script src="app.js"></script>
+<script>
+let mayit='L';
+const ahli=[
+['ayah','Ayah',1],['ibu','Ibu',1],['kakek','Kakek (ayahnya ayah)',1],
+['nenekIbu','Nenek pihak ibu',1],['nenekAyah','Nenek pihak ayah',1],
+['anakL','Anak laki-laki',20],['anakP','Anak perempuan',20],
+['cucuL','Cucu laki-laki dari anak laki-laki',20],['cucuP','Cucu perempuan dari anak laki-laki',20],
+['sdrKandungL','Saudara laki-laki sekandung',20],['sdrKandungP','Saudara perempuan sekandung',20],
+['sdrSeayahL','Saudara laki-laki seayah',20],['sdrSeayahP','Saudara perempuan seayah',20],
+['sdrSeibu','Saudara seibu (laki-laki dan perempuan)',20],
+['keponakanKandung','Anak saudara laki-laki sekandung',20],['keponakanSeayah','Anak saudara laki-laki seayah',20],
+['pamanKandung','Paman sekandung',20],['pamanSeayah','Paman seayah',20]
+];
+document.getElementById('daftar').innerHTML=ahli.map(a=>
+`<div class="baris"><label>${a[1]}</label><input type="number" id="${a[0]}" value="0" min="0" max="${a[2]}"></div>`).join('');
+
+function pilihMayit(j){
+ mayit=j;
+ document.getElementById('btnL').classList.toggle('aktif',j==='L');
+ document.getElementById('btnP').classList.toggle('aktif',j==='P');
+ document.getElementById('labelPasangan').textContent=j==='L'?'Jumlah istri':'Suami (1 kalau ada, 0 kalau tidak)';
+ document.getElementById('pasangan').max=j==='L'?4:1;
+ if(j==='P'&&+document.getElementById('pasangan').value>1)document.getElementById('pasangan').value=1;
+}
+const n=id=>Math.max(0,+document.getElementById(id).value||0);
+const rp=x=>'Rp '+Math.round(x).toLocaleString('id-ID');
+function pecahan(x){
+ const d=[2,3,4,6,8,12,24,27,36,48,72,96,144];
+ for(const q of d){const p=x*q;if(Math.abs(p-Math.round(p))<0.001&&Math.round(p)>0)return Math.round(p)+'/'+q;}
+ return (x*100).toFixed(2).replace('.',',')+'%';
+}
+
+function hitung(){
+ const harta=n('harta'),pasangan=n('pasangan');
+ const v={};ahli.forEach(a=>v[a[0]]=n(a[0]));
+ let hasil=[],catatan=[];
+ const tambah=(nama,jumlah,bagian,keterangan)=>{if(jumlah>0)hasil.push({nama,jumlah,bagian,keterangan});};
+
+ const adaKeturunan=v.anakL+v.anakP+v.cucuL+v.cucuP>0;
+ const adaKeturunanL=v.anakL+v.cucuL>0;
+ const adaKeturunanP=v.anakP+v.cucuP>0;
+ const jmlSaudara=v.sdrKandungL+v.sdrKandungP+v.sdrSeayahL+v.sdrSeayahP+v.sdrSeibu;
+
+ // Pasangan
+ let bagPasangan=0;
+ if(pasangan>0){
+  bagPasangan=mayit==='L'?(adaKeturunan?1/8:1/4):(adaKeturunan?1/4:1/2);
+  tambah(mayit==='L'?'Istri':'Suami',pasangan,bagPasangan,pecahan(bagPasangan));
+ }
+ // Ibu
+ let bagIbu=0;
+ if(v.ibu){
+  if(!adaKeturunan&&jmlSaudara<2&&v.ayah&&pasangan>0){bagIbu=(1-bagPasangan)/3;catatan.push('Ini masalah gharrawain, ibu dapat 1/3 sisa.');}
+  else bagIbu=(adaKeturunan||jmlSaudara>=2)?1/6:1/3;
+  tambah('Ibu',1,bagIbu,pecahan(bagIbu));
+ }
+ // Nenek
+ let nenek=[];
+ if(v.nenekIbu&&!v.ibu)nenek.push('Nenek pihak ibu');
+ if(v.nenekAyah&&!v.ibu&&!v.ayah)nenek.push('Nenek pihak ayah');
+ nenek.forEach(nm=>tambah(nm,1,(1/6)/nenek.length,'1/6 bersama'));
+ if((v.nenekIbu||v.nenekAyah)&&nenek.length===0)catatan.push('Nenek terhalang.');
+ // Ayah dan kakek, bagian fardhunya dulu
+ let ayahAshabah=false,kakekAshabah=false;
+ if(v.ayah){
+  if(adaKeturunanL)tambah('Ayah',1,1/6,'1/6');
+  else{tambah('Ayah',1,adaKeturunanP?1/6:0,adaKeturunanP?'1/6 + sisa':'Sisa');ayahAshabah=true;}
+ }else if(v.kakek){
+  if(adaKeturunanL)tambah('Kakek',1,1/6,'1/6');
+  else{tambah('Kakek',1,adaKeturunanP?1/6:0,adaKeturunanP?'1/6 + sisa':'Sisa');kakekAshabah=true;}
+  if(jmlSaudara>0)catatan.push('Ada kakek bersama saudara, hitungan muqasamahnya perlu dicek lagi kepada ahlinya.');
+ }
+ // Anak perempuan dan cucu perempuan
+ if(v.anakP&&!v.anakL)tambah('Anak perempuan',v.anakP,v.anakP===1?1/2:2/3,v.anakP===1?'1/2':'2/3 bersama');
+ if(v.cucuP&&!v.anakL&&!v.cucuL){
+  if(v.anakP===0)tambah('Cucu perempuan',v.cucuP,v.cucuP===1?1/2:2/3,v.cucuP===1?'1/2':'2/3 bersama');
+  else if(v.anakP===1)tambah('Cucu perempuan',v.cucuP,1/6,'1/6 penyempurna 2/3');
+  else catatan.push('Cucu perempuan terhalang oleh dua anak perempuan.');
+ }
+ // Saudara seibu
+ const seibuTerhalang=adaKeturunan||v.ayah||v.kakek;
+ if(v.sdrSeibu&&!seibuTerhalang)tambah('Saudara seibu',v.sdrSeibu,v.sdrSeibu===1?1/6:1/3,v.sdrSeibu===1?'1/6':'1/3 bersama dibagi rata');
+ else if(v.sdrSeibu)catatan.push('Saudara seibu terhalang.');
+ // Saudara perempuan sekandung dan seayah, bagian fardhunya
+ const sdrTerhalang=adaKeturunanL||v.ayah;
+ let kandungPAshabah=false,seayahPAshabah=false;
+ if(!sdrTerhalang){
+  if(v.sdrKandungP&&!v.sdrKandungL){
+   if(adaKeturunanP){kandungPAshabah=true;}
+   else tambah('Saudara perempuan sekandung',v.sdrKandungP,v.sdrKandungP===1?1/2:2/3,v.sdrKandungP===1?'1/2':'2/3 bersama');
+  }
+  if(v.sdrSeayahP&&!v.sdrSeayahL&&!v.sdrKandungL&&!kandungPAshabah){
+   if(adaKeturunanP){if(!v.sdrKandungP)seayahPAshabah=true;}
+   else if(v.sdrKandungP===0)tambah('Saudara perempuan seayah',v.sdrSeayahP,v.sdrSeayahP===1?1/2:2/3,v.sdrSeayahP===1?'1/2':'2/3 bersama');
+   else if(v.sdrKandungP===1)tambah('Saudara perempuan seayah',v.sdrSeayahP,1/6,'1/6 penyempurna 2/3');
+   else catatan.push('Saudara perempuan seayah terhalang.');
+  }
+ }else if(jmlSaudara>0&&!seibuTerhalang===false){}
+ if(sdrTerhalang&&(v.sdrKandungL+v.sdrKandungP+v.sdrSeayahL+v.sdrSeayahP>0))catatan.push('Saudara sekandung dan seayah terhalang.');
+
+ // Sisa untuk ashabah
+ let totalFardhu=hasil.reduce((s,h)=>s+h.bagian,0);
+ let sisa=1-totalFardhu;
+ let ashabah=null;
+ if(v.anakL)ashabah=[['Anak laki-laki',v.anakL,2],['Anak perempuan',v.anakP,1]];
+ else if(v.cucuL)ashabah=[['Cucu laki-laki',v.cucuL,2],['Cucu perempuan',v.cucuP,1]];
+ else if(ayahAshabah)ashabah=[['Ayah',1,1]];
+ else if(kakekAshabah)ashabah=[['Kakek',1,1]];
+ else if(!sdrTerhalang&&v.sdrKandungL)ashabah=[['Saudara laki-laki sekandung',v.sdrKandungL,2],['Saudara perempuan sekandung',v.sdrKandungP,1]];
+ else if(kandungPAshabah)ashabah=[['Saudara perempuan sekandung',v.sdrKandungP,1]];
+ else if(!sdrTerhalang&&v.sdrSeayahL)ashabah=[['Saudara laki-laki seayah',v.sdrSeayahL,2],['Saudara perempuan seayah',v.sdrSeayahP,1]];
+ else if(seayahPAshabah)ashabah=[['Saudara perempuan seayah',v.sdrSeayahP,1]];
+ else if(v.keponakanKandung&&!sdrTerhalang)ashabah=[['Anak saudara laki-laki sekandung',v.keponakanKandung,1]];
+ else if(v.keponakanSeayah&&!sdrTerhalang)ashabah=[['Anak saudara laki-laki seayah',v.keponakanSeayah,1]];
+ else if(v.pamanKandung&&!sdrTerhalang)ashabah=[['Paman sekandung',v.pamanKandung,1]];
+ else if(v.pamanSeayah&&!sdrTerhalang)ashabah=[['Paman seayah',v.pamanSeayah,1]];
+
+ if(sisa>0.000001&&ashabah){
+  const bobot=ashabah.reduce((s,a)=>s+a[1]*a[2],0);
+  ashabah.forEach(a=>{
+   if(a[1]===0)return;
+   const bag=sisa*a[1]*a[2]/bobot;
+   const lama=hasil.find(h=>h.nama===a[0]);
+   if(lama){lama.bagian+=bag;lama.keterangan+=' + sisa';}
+   else tambah(a[0],a[1],bag,'Sisa (ashabah)');
+  });
+  sisa=0;
+ }
+ totalFardhu=hasil.reduce((s,h)=>s+h.bagian,0);
+ if(totalFardhu>1.000001){
+  hasil.forEach(h=>h.bagian/=totalFardhu);
+  catatan.push('Masalah ini aul, semua bagian dikurangi secara adil.');
+ }else if(totalFardhu<0.999999&&hasil.length){
+  const bukanPasangan=hasil.filter(h=>h.nama!=='Istri'&&h.nama!=='Suami');
+  const totalBP=bukanPasangan.reduce((s,h)=>s+h.bagian,0);
+  if(totalBP>0){
+   const kurang=1-totalFardhu;
+   bukanPasangan.forEach(h=>{h.bagian+=kurang*h.bagian/totalBP;h.keterangan+=' + radd';});
+   catatan.push('Ada sisa dan tidak ada ashabah, sisanya radd. Suami istri tidak ikut radd.');
+  }else catatan.push('Sisanya tidak ada yang mengambil, masuk baitul mal.');
+ }
+
+ const kotak=document.getElementById('hasilKotak'),isi=document.getElementById('hasil');
+ kotak.style.display='block';
+ if(!hasil.length){isi.innerHTML='<p>Belum ada ahli waris yang diisi.</p>';return;}
+ isi.innerHTML='<table class="tabel"><tr><th>Ahli Waris</th><th>Bagian</th><th>Per Orang</th></tr>'+
+ hasil.map(h=>`<tr><td>${h.nama}${h.jumlah>1?' ('+h.jumlah+' orang)':''}</td><td>${h.keterangan}<br><small>${pecahan(h.bagian)}</small></td><td><strong>${rp(harta*h.bagian/h.jumlah)}</strong></td></tr>`).join('')+
+ '</table>'+catatan.map(c=>`<p class="mt-2 text-sm text-slate-600">• ${c}</p>`).join('');
+ kotak.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
