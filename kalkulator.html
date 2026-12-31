@@ -15,12 +15,16 @@
 .kotak{background:#fff;border-radius:1.6rem;box-shadow:0 10px 24px rgba(0,0,0,.08);border-top:5px solid #0d9488;padding:20px}
 .baris{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #e2e8f0}
 .baris label{flex:1;font-weight:600;color:#334155}
-.baris input{width:76px;text-align:center;font-weight:800;font-size:17px;border:2px solid #99f6e4;border-radius:999px;padding:7px 4px;background:#f0fdfa}
+.baris input[type=number]{width:160px;text-align:right;font-weight:800;font-size:17px;border:2px solid #99f6e4;border-radius:999px;padding:8px 14px;background:#f0fdfa}
 .pilih{display:flex;gap:10px}
 .pilih button{flex:1;padding:14px;border-radius:999px;font-weight:800;background:#e2e8f0;color:#475569}
 .pilih button.aktif{background:#0d9488;color:#fff;box-shadow:0 10px 20px rgba(13,148,136,.35)}
 .tabel th{background:#0d9488}
 .ingat{background:#fffbeb;border:2px dashed #fcd34d;border-radius:1.2rem;padding:16px}
+.stepper{display:flex;align-items:center;gap:8px;flex:none}
+.stepper button{width:42px;height:42px;border-radius:999px;font-size:22px;font-weight:800;background:#ccfbf1;color:#0f766e;border:2px solid #5eead4}
+.stepper button:active{background:#0d9488;color:#fff}
+.stepper .angka{width:44px;text-align:center;font-weight:800;font-size:19px;color:#134e4a}
 </style>
 </head>
 <body data-halaman="kalkulator">
@@ -43,14 +47,17 @@
 <button id="btnL" class="aktif" onclick="pilihMayit('L')"><i class="fa-solid fa-person"></i> Laki-laki</button>
 <button id="btnP" onclick="pilihMayit('P')"><i class="fa-solid fa-person-dress"></i> Perempuan</button>
 </div>
-<div class="baris mt-3"><label id="labelPasangan">Jumlah istri</label><input type="number" id="pasangan" value="1" min="0" max="4"></div>
-<div class="baris"><label>Harta yang dibagi (Rp)</label><input type="number" id="harta" value="120000000" min="0" style="width:150px"></div>
+<div class="baris mt-3"><label id="labelPasangan">Jumlah istri</label>
+<span class="stepper"><button type="button" onclick="ubah('pasangan',-1)">−</button><span class="angka" id="angka-pasangan">1</span><button type="button" onclick="ubah('pasangan',1)">+</button></span>
+<input type="hidden" id="pasangan" value="1">
+</div>
+<div class="baris"><label>Harta yang dibagi (Rp)</label><input type="number" id="harta" value="120000000" min="0"></div>
 <p class="text-sm text-slate-500 mt-2">Harta ini sesudah biaya jenazah, hutang, dan wasiat.</p>
 </div>
 
 <div class="kotak">
 <h2 class="font-extrabold text-lg text-teal-900 mb-2">2. Meninggalkan siapa saja?</h2>
-<p class="text-sm text-slate-500 mb-2">Isi jumlahnya, yang tidak ada biarkan 0.</p>
+<p class="text-sm text-slate-500 mb-2">Pencet + untuk menambah, − untuk mengurangi.</p>
 <div id="daftar"></div>
 </div>
 
@@ -86,15 +93,24 @@ const ahli=[
 ['pamanKandung','Paman sekandung',20],['pamanSeayah','Paman seayah',20]
 ];
 document.getElementById('daftar').innerHTML=ahli.map(a=>
-`<div class="baris"><label>${a[1]}</label><input type="number" id="${a[0]}" value="0" min="0" max="${a[2]}"></div>`).join('');
+`<div class="baris"><label>${a[1]}</label>
+<span class="stepper"><button type="button" onclick="ubah('${a[0]}',-1)">−</button><span class="angka" id="angka-${a[0]}">0</span><button type="button" onclick="ubah('${a[0]}',1)">+</button></span>
+<input type="hidden" id="${a[0]}" value="0" data-max="${a[2]}"></div>`).join('');
 
+function ubah(id,delta){
+ const inp=document.getElementById(id);
+ let maks=+(inp.dataset.max||4);
+ if(id==='pasangan')maks=mayit==='L'?4:1;
+ let nilai=Math.min(maks,Math.max(0,(+inp.value||0)+delta));
+ inp.value=nilai;
+ document.getElementById('angka-'+id).textContent=nilai;
+}
 function pilihMayit(j){
  mayit=j;
  document.getElementById('btnL').classList.toggle('aktif',j==='L');
  document.getElementById('btnP').classList.toggle('aktif',j==='P');
  document.getElementById('labelPasangan').textContent=j==='L'?'Jumlah istri':'Suami (1 kalau ada, 0 kalau tidak)';
- document.getElementById('pasangan').max=j==='L'?4:1;
- if(j==='P'&&+document.getElementById('pasangan').value>1)document.getElementById('pasangan').value=1;
+ if(j==='P'&&+document.getElementById('pasangan').value>1){document.getElementById('pasangan').value=1;document.getElementById('angka-pasangan').textContent=1;}
 }
 const n=id=>Math.max(0,+document.getElementById(id).value||0);
 const rp=x=>'Rp '+Math.round(x).toLocaleString('id-ID');
@@ -115,26 +131,23 @@ function hitung(){
  const adaKeturunanP=v.anakP+v.cucuP>0;
  const jmlSaudara=v.sdrKandungL+v.sdrKandungP+v.sdrSeayahL+v.sdrSeayahP+v.sdrSeibu;
 
- // Pasangan
  let bagPasangan=0;
  if(pasangan>0){
   bagPasangan=mayit==='L'?(adaKeturunan?1/8:1/4):(adaKeturunan?1/4:1/2);
   tambah(mayit==='L'?'Istri':'Suami',pasangan,bagPasangan,pecahan(bagPasangan));
  }
- // Ibu
  let bagIbu=0;
  if(v.ibu){
   if(!adaKeturunan&&jmlSaudara<2&&v.ayah&&pasangan>0){bagIbu=(1-bagPasangan)/3;catatan.push('Ini masalah gharrawain, ibu dapat 1/3 sisa.');}
   else bagIbu=(adaKeturunan||jmlSaudara>=2)?1/6:1/3;
   tambah('Ibu',1,bagIbu,pecahan(bagIbu));
  }
- // Nenek
  let nenek=[];
  if(v.nenekIbu&&!v.ibu)nenek.push('Nenek pihak ibu');
  if(v.nenekAyah&&!v.ibu&&!v.ayah)nenek.push('Nenek pihak ayah');
  nenek.forEach(nm=>tambah(nm,1,(1/6)/nenek.length,'1/6 bersama'));
  if((v.nenekIbu||v.nenekAyah)&&nenek.length===0)catatan.push('Nenek terhalang.');
- // Ayah dan kakek, bagian fardhunya dulu
+
  let ayahAshabah=false,kakekAshabah=false;
  if(v.ayah){
   if(adaKeturunanL)tambah('Ayah',1,1/6,'1/6');
@@ -144,23 +157,23 @@ function hitung(){
   else{tambah('Kakek',1,adaKeturunanP?1/6:0,adaKeturunanP?'1/6 + sisa':'Sisa');kakekAshabah=true;}
   if(jmlSaudara>0)catatan.push('Ada kakek bersama saudara, hitungan muqasamahnya perlu dicek lagi kepada ahlinya.');
  }
- // Anak perempuan dan cucu perempuan
+
  if(v.anakP&&!v.anakL)tambah('Anak perempuan',v.anakP,v.anakP===1?1/2:2/3,v.anakP===1?'1/2':'2/3 bersama');
  if(v.cucuP&&!v.anakL&&!v.cucuL){
   if(v.anakP===0)tambah('Cucu perempuan',v.cucuP,v.cucuP===1?1/2:2/3,v.cucuP===1?'1/2':'2/3 bersama');
   else if(v.anakP===1)tambah('Cucu perempuan',v.cucuP,1/6,'1/6 penyempurna 2/3');
   else catatan.push('Cucu perempuan terhalang oleh dua anak perempuan.');
  }
- // Saudara seibu
+
  const seibuTerhalang=adaKeturunan||v.ayah||v.kakek;
  if(v.sdrSeibu&&!seibuTerhalang)tambah('Saudara seibu',v.sdrSeibu,v.sdrSeibu===1?1/6:1/3,v.sdrSeibu===1?'1/6':'1/3 bersama dibagi rata');
  else if(v.sdrSeibu)catatan.push('Saudara seibu terhalang.');
- // Saudara perempuan sekandung dan seayah, bagian fardhunya
+
  const sdrTerhalang=adaKeturunanL||v.ayah;
  let kandungPAshabah=false,seayahPAshabah=false;
  if(!sdrTerhalang){
   if(v.sdrKandungP&&!v.sdrKandungL){
-   if(adaKeturunanP){kandungPAshabah=true;}
+   if(adaKeturunanP)kandungPAshabah=true;
    else tambah('Saudara perempuan sekandung',v.sdrKandungP,v.sdrKandungP===1?1/2:2/3,v.sdrKandungP===1?'1/2':'2/3 bersama');
   }
   if(v.sdrSeayahP&&!v.sdrSeayahL&&!v.sdrKandungL&&!kandungPAshabah){
@@ -169,10 +182,9 @@ function hitung(){
    else if(v.sdrKandungP===1)tambah('Saudara perempuan seayah',v.sdrSeayahP,1/6,'1/6 penyempurna 2/3');
    else catatan.push('Saudara perempuan seayah terhalang.');
   }
- }else if(jmlSaudara>0&&!seibuTerhalang===false){}
+ }
  if(sdrTerhalang&&(v.sdrKandungL+v.sdrKandungP+v.sdrSeayahL+v.sdrSeayahP>0))catatan.push('Saudara sekandung dan seayah terhalang.');
 
- // Sisa untuk ashabah
  let totalFardhu=hasil.reduce((s,h)=>s+h.bagian,0);
  let sisa=1-totalFardhu;
  let ashabah=null;
