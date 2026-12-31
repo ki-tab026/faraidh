@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Poppins:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap');
 
 body{
   font-family:'Poppins',sans-serif;
@@ -7,11 +7,10 @@ body{
   min-height:100vh;
 }
 .arab{
-  font-family:'Scheherazade New',serif;
+  font-family:'Noto Naskh Arabic',serif;
   direction:rtl;
-  line-height:2.4 !important;
-  padding-top:.25em;
-  padding-bottom:.15em;
+  line-height:2.1 !important;
+  font-weight:600;
 }
 @keyframes naik{
   from{opacity:0;transform:translateY(18px)}
