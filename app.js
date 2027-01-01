@@ -23,6 +23,16 @@
   ['latihan','Latihan','latihan.html']
  ];
 
+ const manifes=document.createElement('link');
+ manifes.rel='manifest';
+ manifes.href='manifest.json';
+ document.head.appendChild(manifes);
+
+ const warna=document.createElement('meta');
+ warna.name='theme-color';
+ warna.content='#14532d';
+ document.head.appendChild(warna);
+
  const ikon=document.createElement('link');
  ikon.rel='icon';
  ikon.type='image/png';
