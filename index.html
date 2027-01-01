@@ -3,90 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mutammimatut Tuhfatis Saniyyah | Faraidh</title>
-<meta name="description" content="Belajar ilmu waris Islam dari kitab Mutammimatut Tuhfatis Saniyyah, lengkap dengan kalkulator waris dan latihan soal.">
-<meta property="og:title" content="Faraidh | Mutammimatut Tuhfatis Saniyyah">
-<meta property="og:description" content="Belajar ilmu waris Islam, lengkap dengan kalkulator waris dan latihan soal.">
-<meta property="og:image" content="logo.png">
+<title>Faraidh | Mutammimatut Tuhfatis Saniyyah</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14532d">
 <link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-.poster{border-radius:2rem;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.18);background:#fffdf4;border:3px solid #f3e5c3}
-.kepala{position:relative;text-align:center;color:#fff;padding:42px 16px 36px;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.25),transparent 40%),radial-gradient(circle at 10% 90%,rgba(251,191,36,.25),transparent 45%),linear-gradient(135deg,#14532d,#15803d 55%,#92400e)}
-.kepala::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:#fffdf4;border-radius:50% 50% 0 0/100% 100% 0 0}
-.judul-putih{display:inline-block;background:#fff8e7;color:#14532d;border-radius:1.4rem;padding:12px 26px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92%}
-.kartu{display:flex;align-items:center;gap:14px;background:#fff;border-radius:1.4rem;padding:16px;box-shadow:0 10px 24px rgba(0,0,0,.08);border-top:5px solid #16a34a;transition:.2s}
-.kartu:active{transform:scale(.98)}
-.nomor{width:52px;height:52px;flex:none;border-radius:999px;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(0,0,0,.18)}
-.panah{margin-left:auto;color:#94a3b8;flex:none}
-.info{padding:4px 10px;text-align:center}
-.logo-besar{width:190px;height:190px;object-fit:cover;border-radius:999px;border:4px solid #fbbf24;box-shadow:0 14px 30px rgba(0,0,0,.35);margin:0 auto 14px;display:block}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#1e293b}
+.arab{font-family:'Amiri',serif;direction:rtl}
+.kartu{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:20px;box-shadow:0 8px 20px rgba(15,23,42,.05);transition:.2s;display:block}
+.kartu:hover{transform:translateY(-3px);border-color:#f59e0b;box-shadow:0 14px 28px rgba(15,23,42,.10)}
+.nomor{width:46px;height:46px;border-radius:14px;background:#14532d;color:#fde68a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex:none}
 </style>
 </head>
 <body data-halaman="index">
+
 <div id="kepala-web"></div>
-<main class="max-w-5xl mx-auto px-3 sm:px-4 py-6 space-y-5">
-<div class="poster naik">
-<div class="kepala">
-<img src="logo.png" alt="Logo Faraidh" class="logo-besar">
-<p class="arab text-4xl sm:text-6xl font-bold text-amber-200 leading-relaxed" style="text-shadow:0 3px 0 rgba(0,0,0,.25)">متممة التحفة السنية<br>في أحوال الورثة الأربعينية</p>
-<div class="judul-putih mt-3">
-<h1 class="font-extrabold text-lg sm:text-2xl tracking-wide">MUTAMMIMATUT TUHFATIS SANIYYAH</h1>
-<p class="font-semibold text-slate-600">fi Ahwalil Waratsatil Arba'iniyyah</p>
-</div>
-<p class="relative z-10 mt-4 text-amber-100 font-semibold">Karangan</p>
-<p class="arab relative z-10 text-2xl sm:text-3xl font-bold text-white">الشَّيْخ عَلِي زَيْن الْعَابِدِين بْن الْحُسَيْنِي الشَّبْرَاوِي الشَّافِعِي الْأَزْهَرِي</p>
-<p class="relative z-10 font-bold text-white">Syaikh Ali Zainal Abidin bin al-Husaini asy-Syabrawi asy-Syafi'i al-Azhari</p>
-<p class="relative z-10 inline-block bg-green-900 text-white text-xs sm:text-sm font-bold px-5 py-1.5 rounded-full mt-4 shadow">RINGKASAN WARIS MAZHAB SYAFI'I • MUQADDIMAH • 14 BAB • LATIHAN</p>
-</div>
 
-<div class="p-4 sm:p-6 space-y-4">
-<div class="info">
-<p><strong>Tentang kitab ini:</strong> Ringkasan hukum waris menurut mazhab Imam Syafi'i, penyempurna kitab at-Tuhfatis Saniyyah, membahas keadaan empat puluh ahli waris.</p>
-<p class="mt-2 text-sm text-slate-600">Diberi taqriz oleh ulama Al-Azhar, di antaranya Prof. Dr. Abdurrahman Abdul Nabi Ali al-Adawi, anggota Hai'ah Kibaril Ulama Al-Azhar.</p>
-</div>
+<main class="max-w-5xl mx-auto px-4 py-8">
 
-<div class="grid sm:grid-cols-2 gap-3">
+ <section class="text-center bg-gradient-to-br from-green-950 via-green-900 to-green-700 text-white rounded-3xl px-5 py-10 shadow-xl">
+  <img src="logo.png" alt="Logo Faraidh" class="w-28 h-28 rounded-full object-cover border-4 border-amber-400 mx-auto">
+  <p class="arab text-4xl md:text-5xl font-bold text-amber-200 mt-5 leading-relaxed">متممة التحفة السنية<br>في أحوال الورثة الأربعينية</p>
+  <h1 class="text-2xl md:text-3xl font-black mt-4">Mutammimatut Tuhfatis Saniyyah<br>fi Ahwalil Waratsatil Arba'iniyyah</h1>
+  <p class="text-green-100 mt-3">Karangan Syaikh Ali Zainal Abidin bin al-Husaini<br>asy-Syabrawi asy-Syafi'i al-Azhari</p>
+  <div class="flex flex-wrap justify-center gap-3 mt-7">
+   <a href="muqaddimah.html" class="bg-amber-500 hover:bg-amber-400 text-green-950 font-extrabold px-6 py-3 rounded-full shadow">
+    <i class="fa-solid fa-book-open"></i> Mulai Belajar
+   </a>
+   <a href="kalkulator.html" class="bg-white hover:bg-green-50 text-green-900 font-extrabold px-6 py-3 rounded-full shadow">
+    <i class="fa-solid fa-calculator"></i> Kalkulator Waris
+   </a>
+  </div>
+ </section>
 
-<a class="kartu" href="muqaddimah.html"><span class="nomor bg-amber-600"><i class="fa-solid fa-book-open"></i></span><span><strong class="block text-slate-800">Muqaddimah</strong><span class="text-sm text-slate-500">Pengertian ilmu faraidh, keutamaan, hukum belajarnya</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
+ <section class="grid md:grid-cols-3 gap-4 mt-6">
+  <a href="muqaddimah.html" class="kartu">
+   <div class="text-3xl text-green-800"><i class="fa-solid fa-scroll"></i></div>
+   <h2 class="font-black text-lg mt-3">Muqaddimah</h2>
+   <p class="text-slate-500 text-sm mt-1">Pengantar sebelum masuk ke bab-bab faraidh.</p>
+  </a>
+  <a href="kalkulator.html" class="kartu">
+   <div class="text-3xl text-green-800"><i class="fa-solid fa-calculator"></i></div>
+   <h2 class="font-black text-lg mt-3">Kalkulator Waris</h2>
+   <p class="text-slate-500 text-sm mt-1">Hitung bagian tiap ahli waris, lengkap dengan alasannya, aul, dan radd.</p>
+  </a>
+  <a href="latihan.html" class="kartu">
+   <div class="text-3xl text-green-800"><i class="fa-solid fa-pen-to-square"></i></div>
+   <h2 class="font-black text-lg mt-3">Latihan Soal</h2>
+   <p class="text-slate-500 text-sm mt-1">Uji pemahaman dengan soal-soal pembagian waris.</p>
+  </a>
+ </section>
 
-<a class="kartu" href="bab1.html"><span class="nomor bg-emerald-600">1</span><span><strong class="block text-slate-800">Hak Terkait Tirkah</strong><span class="text-sm text-slate-500">Urutan sebelum dibagi</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
+ <h2 class="text-2xl font-black text-green-950 mt-10 mb-4">
+  <i class="fa-solid fa-list-ol text-amber-500"></i> Bab-Bab Faraidh
+ </h2>
 
-<a class="kartu" href="bab2.html"><span class="nomor bg-teal-600">2</span><span><strong class="block text-slate-800">Rukun, Syarat, Sebab, Penghalang</strong><span class="text-sm text-slate-500">Dasar sahnya waris</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
+ <section class="grid sm:grid-cols-2 gap-4">
+  <a href="bab1.html" class="kartu flex items-center gap-4"><span class="nomor">1</span><span><b class="block">Bab 1</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab2.html" class="kartu flex items-center gap-4"><span class="nomor">2</span><span><b class="block">Bab 2</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab3.html" class="kartu flex items-center gap-4"><span class="nomor">3</span><span><b class="block">Bab 3</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab4.html" class="kartu flex items-center gap-4"><span class="nomor">4</span><span><b class="block">Bab 4</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab5.html" class="kartu flex items-center gap-4"><span class="nomor">5</span><span><b class="block">Bab 5</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab6.html" class="kartu flex items-center gap-4"><span class="nomor">6</span><span><b class="block">Bab 6</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab7.html" class="kartu flex items-center gap-4"><span class="nomor">7</span><span><b class="block">Bab 7</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab8.html" class="kartu flex items-center gap-4"><span class="nomor">8</span><span><b class="block">Bab 8</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab9.html" class="kartu flex items-center gap-4"><span class="nomor">9</span><span><b class="block">Bab 9</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab10.html" class="kartu flex items-center gap-4"><span class="nomor">10</span><span><b class="block">Bab 10</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab11.html" class="kartu flex items-center gap-4"><span class="nomor">11</span><span><b class="block">Bab 11</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab12.html" class="kartu flex items-center gap-4"><span class="nomor">12</span><span><b class="block">Bab 12</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab13.html" class="kartu flex items-center gap-4"><span class="nomor">13</span><span><b class="block">Bab 13</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+  <a href="bab14.html" class="kartu flex items-center gap-4"><span class="nomor">14</span><span><b class="block">Bab 14</b><small class="text-slate-500">Ketuk untuk membuka</small></span></a>
+ </section>
 
-<a class="kartu" href="bab3.html"><span class="nomor bg-cyan-600">3</span><span><strong class="block text-slate-800">Ahli Waris</strong><span class="text-sm text-slate-500">Laki-laki dan perempuan</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab4.html"><span class="nomor bg-sky-600">4</span><span><strong class="block text-slate-800">Suami dan Istri</strong><span class="text-sm text-slate-500">Bagian pasangan</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab5.html"><span class="nomor bg-blue-600">5</span><span><strong class="block text-slate-800">Ayah, Ibu, Kakek, Nenek</strong><span class="text-sm text-slate-500">Bagian orang tua dan ke atas</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab6.html"><span class="nomor bg-indigo-600">6</span><span><strong class="block text-slate-800">Anak dan Cucu</strong><span class="text-sm text-slate-500">Anak laki-laki, anak perempuan, cucu</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab7.html"><span class="nomor bg-violet-600">7</span><span><strong class="block text-slate-800">Saudara</strong><span class="text-sm text-slate-500">Seibu, sekandung, dan seayah</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab8.html"><span class="nomor bg-purple-600">8</span><span><strong class="block text-slate-800">Furudh Muqaddarah</strong><span class="text-sm text-slate-500">Bagian yang sudah ditentukan</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab9.html"><span class="nomor bg-fuchsia-600">9</span><span><strong class="block text-slate-800">Ashabah</strong><span class="text-sm text-slate-500">Yang mengambil sisa</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab10.html"><span class="nomor bg-slate-600">10</span><span><strong class="block text-slate-800">Hijab</strong><span class="text-sm text-slate-500">Yang terhalang dan yang mengurangi bagian</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab11.html"><span class="nomor bg-cyan-700">11</span><span><strong class="block text-slate-800">Cara Menghitung</strong><span class="text-sm text-slate-500">Asal masalah</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab12.html"><span class="nomor bg-indigo-700">12</span><span><strong class="block text-slate-800">Aul dan Radd</strong><span class="text-sm text-slate-500">Bagian lebih dan sisa kembali</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab13.html"><span class="nomor bg-orange-600">13</span><span><strong class="block text-slate-800">Tashih</strong><span class="text-sm text-slate-500">Membetulkan hitungan</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="bab14.html"><span class="nomor bg-rose-600">14</span><span><strong class="block text-slate-800">Masalah Khusus</strong><span class="text-sm text-slate-500">Gharrawain, musytarakah, akdariyyah</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-<a class="kartu" href="latihan.html"><span class="nomor bg-green-600"><i class="fa-solid fa-pen-to-square"></i></span><span><strong class="block text-slate-800">Latihan Soal</strong><span class="text-sm text-slate-500">Soal hitungan waris, klik jawabannya</span></span><i class="fa-solid fa-chevron-right panah"></i></a>
-
-</div>
-</div>
-</div>
 </main>
+
 <div id="kaki-web"></div>
+
 <script src="app.js?v=5"></script>
+<script>
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js');
+}
+</script>
 </body>
 </html>
