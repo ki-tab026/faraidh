@@ -1,9 +1,9 @@
 {
   "name": "Faraidh - Mutammimatut Tuhfatis Saniyyah",
   "short_name": "Faraidh",
-  "description": "Belajar ilmu waris Islam dari kitab Mutammimatut Tuhfatis Saniyyah, lengkap dengan kalkulator waris dan latihan soal.",
+  "description": "Belajar ilmu waris dan kalkulator faraidh",
   "lang": "id",
-  "start_url": "index.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
