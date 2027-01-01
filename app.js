@@ -54,6 +54,7 @@
  .menu-web a.aktif{background:#f59e0b;color:#14532d}
  .kaki-web{text-align:center;padding:26px 16px 34px;color:#64748b;font-size:14px}
  .kaki-web .arab{font-size:24px;color:#15803d;font-weight:700}
+ @media(max-width:640px){.arab-kepala{display:none}}
  `;
  document.head.appendChild(gaya);
 
@@ -85,3 +86,7 @@
   </footer>`;
  }
 })();
+
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js');
+}
