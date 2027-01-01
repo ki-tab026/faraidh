@@ -1,44 +1,70 @@
-const DAFTAR_BAB = [
-  ["index", "Beranda"],
-  ["muqaddimah", "Muqaddimah"],
-  ["bab1", "Bab 1: Tirkah"],
-  ["bab2", "Bab 2: Rukun & Syarat"],
-  ["bab3", "Bab 3: Ahli Waris"],
-  ["bab4", "Bab 4: Suami Istri"],
-  ["bab5", "Bab 5: Ayah Ibu"],
-  ["bab6", "Bab 6: Anak & Cucu"],
-  ["bab7", "Bab 7: Saudara"],
-  ["bab8", "Bab 8: Furudh"],
-  ["bab9", "Bab 9: Ashabah"],
-  ["bab10", "Bab 10: Hajb"],
-  ["bab11", "Bab 11: Menghitung"],
-  ["bab12", "Bab 12: Aul & Radd"],
-  ["bab13", "Bab 13: Tashih"],
-  ["bab14", "Bab 14: Masalah Khusus"],
-  ["latihan", "Latihan Soal"]
-];
+// Kepala dan kaki web Faraidh, dipakai di semua halaman
+(function(){
+ const halaman=document.body.dataset.halaman||'index';
 
-const halamanIni = document.body.dataset.halaman || "index";
+ const menu=[
+  ['index','Beranda','index.html'],
+  ['muqaddimah','Muqaddimah','muqaddimah.html'],
+  ['bab1','Bab 1','bab1.html'],
+  ['bab2','Bab 2','bab2.html'],
+  ['bab3','Bab 3','bab3.html'],
+  ['bab4','Bab 4','bab4.html'],
+  ['bab5','Bab 5','bab5.html'],
+  ['bab6','Bab 6','bab6.html'],
+  ['bab7','Bab 7','bab7.html'],
+  ['bab8','Bab 8','bab8.html'],
+  ['bab9','Bab 9','bab9.html'],
+  ['bab10','Bab 10','bab10.html'],
+  ['bab11','Bab 11','bab11.html'],
+  ['bab12','Bab 12','bab12.html'],
+  ['bab13','Bab 13','bab13.html'],
+  ['bab14','Bab 14','bab14.html'],
+  ['kalkulator','Kalkulator','kalkulator.html'],
+  ['latihan','Latihan','latihan.html']
+ ];
 
-document.getElementById("kepala-web").innerHTML = `
-<header class="kepala-web">
-  <div class="max-w-5xl mx-auto px-4 pt-3 flex items-center justify-between">
-    <a href="index.html" class="font-extrabold text-lg">
-      <i class="fa-solid fa-scale-balanced text-amber-300"></i> FARAIDH
-    </a>
-    <span class="arab text-2xl text-amber-200">الْفَرَائِضُ</span>
-  </div>
-  <nav class="menu-bab max-w-5xl mx-auto">
-    ${DAFTAR_BAB.map(function (b) {
-      const aktif = b[0] === halamanIni ? "aktif" : "";
-      return `<a href="${b[0]}.html" class="${aktif}">${b[1]}</a>`;
-    }).join("")}
-  </nav>
-</header>`;
+ const gaya=document.createElement('style');
+ gaya.textContent=`
+ .kepala-web{background:linear-gradient(135deg,#052e16,#14532d 60%,#166534);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+ .kepala-atas{max-width:64rem;margin:0 auto;padding:14px 16px 10px;display:flex;align-items:center;gap:12px}
+ .logo-faraidh{display:inline-flex;align-items:center;gap:9px;color:#fff;font-weight:900;font-size:22px;letter-spacing:.12em;white-space:nowrap}
+ .logo-faraidh i{color:#fbbf24}
+ .tombol-kalkulator{display:inline-flex;align-items:center;gap:7px;background:#f59e0b;color:#14532d;font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;margin-right:auto;box-shadow:0 6px 14px rgba(0,0,0,.25);white-space:nowrap}
+ .tombol-kalkulator.aktif{background:#fff;color:#14532d}
+ .arab-kepala{font-size:28px;font-weight:700;color:#fde68a;white-space:nowrap}
+ .menu-web{max-width:64rem;margin:0 auto;padding:0 12px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+ .menu-web::-webkit-scrollbar{display:none}
+ .menu-web a{flex:none;color:#fff;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14)}
+ .menu-web a.aktif{background:#f59e0b;color:#14532d}
+ .kaki-web{text-align:center;padding:26px 16px 34px;color:#64748b;font-size:14px}
+ .kaki-web .arab{font-size:24px;color:#15803d;font-weight:700}
+ `;
+ document.head.appendChild(gaya);
 
-document.getElementById("kaki-web").innerHTML = `
-<footer class="kaki-web">
-  <p class="arab text-2xl text-emerald-800">رَبِّ زِدْنِي عِلْمًا</p>
-  <p>Belajar Ilmu Faraidh · Mutammimah at-Tuhfah as-Saniyyah</p>
-  <p>Semoga bermanfaat dan menjadi amal jariyah</p>
-</footer>`;
+ const kepala=document.getElementById('kepala-web');
+ if(kepala){
+  kepala.innerHTML=`
+  <header class="kepala-web">
+   <div class="kepala-atas">
+    <a class="logo-faraidh" href="index.html"><i class="fa-solid fa-scale-balanced"></i> FARAIDH</a>
+    <a class="tombol-kalkulator${halaman==='kalkulator'?' aktif':''}" href="kalkulator.html"><i class="fa-solid fa-calculator"></i> Kalkulator</a>
+    <span class="arab arab-kepala">الفرائض</span>
+   </div>
+   <nav class="menu-web">
+    ${menu.map(m=>`<a href="${m[2]}" class="${halaman===m[0]?'aktif':''}">${m[1]}</a>`).join('')}
+   </nav>
+  </header>`;
+  const aktif=kepala.querySelector('.menu-web a.aktif');
+  if(aktif)aktif.scrollIntoView({inline:'center',block:'nearest'});
+ }
+
+ const kaki=document.getElementById('kaki-web');
+ if(kaki){
+  kaki.innerHTML=`
+  <footer class="kaki-web">
+   <p class="arab">متممة التحفة السنية في أحوال الورثة الأربعينية</p>
+   <p class="mt-1">Mutammimatut Tuhfatis Saniyyah fi Ahwalil Waratsatil Arba'iniyyah</p>
+   <p>Karangan Syaikh Ali Zainal Abidin bin al-Husaini asy-Syabrawi asy-Syafi'i al-Azhari</p>
+  </footer>`;
+ }
+})();
