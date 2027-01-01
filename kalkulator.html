@@ -26,6 +26,8 @@
 .stepper button{width:42px;height:42px;border-radius:999px;font-size:22px;font-weight:800;background:#ccfbf1;color:#0f766e;border:2px solid #5eead4}
 .stepper button:active{background:#0d9488;color:#fff}
 .stepper .angka{width:44px;text-align:center;font-weight:800;font-size:19px;color:#134e4a}
+.asal{background:#f0fdfa;border:2px solid #5eead4;border-radius:1.2rem;padding:16px;margin-bottom:14px;line-height:1.7}
+.asal .angka-besar{font-size:34px;font-weight:800;color:#0f766e}
 </style>
 </head>
 <body data-halaman="kalkulator">
@@ -121,6 +123,28 @@ function pecahan(x){
  const d=[2,3,4,6,7,8,9,10,12,13,15,17,24,27,36,48,72,96,144];
  for(const q of d){const p=x*q;if(Math.abs(p-Math.round(p))<0.001&&Math.round(p)>0)return Math.round(p)+'/'+q;}
  return (x*100).toFixed(2).replace('.',',')+'%';
+}
+const fpb=(a,b)=>b?fpb(b,a%b):a;
+const kpk=(a,b)=>a*b/fpb(a,b);
+function penyebut(x){
+ for(let q=1;q<=2000;q++){if(Math.abs(x*q-Math.round(x*q))<0.000001)return q;}
+ return 1;
+}
+function gabungNenek(daftar){
+ const keluar=[];let nenek=null;
+ daftar.forEach(h=>{
+  if(h.nama.indexOf('Nenek')===0){
+   if(!nenek){nenek={nama:'Nenek',jumlah:0,bagian:0};keluar.push(nenek);}
+   nenek.jumlah+=h.jumlah;nenek.bagian+=h.bagian;
+  }else keluar.push({nama:h.nama,jumlah:h.jumlah,bagian:h.bagian});
+ });
+ return keluar;
+}
+function asalDari(daftar){
+ const g=gabungNenek(daftar.filter(h=>h.bagian>0.000001));
+ if(!g.length)return{asal:1,saham:[]};
+ let asal=1;g.forEach(h=>asal=kpk(asal,penyebut(h.bagian)));
+ return{asal:asal,saham:g.map(h=>({nama:h.nama,jumlah:h.jumlah,saham:Math.round(h.bagian*asal)}))};
 }
 
 function hitung(){
@@ -227,9 +251,10 @@ function hitung(){
   }
  }
 
+ const fardhuAwal=hasil.filter(h=>h.bagian>0.000001).map(h=>({nama:h.nama,jumlah:h.jumlah,bagian:h.bagian}));
  let totalFardhu=hasil.reduce((s,h)=>s+h.bagian,0);
  let sisa=1-totalFardhu;
- let ashabah=null;
+ let ashabah=null,ashabahAmbilSisa=false,terjadiRadd=false;
  if(v.anakL)ashabah=[['Anak laki-laki',v.anakL,2,'Ashabah binafsih, laki-laki 2 bagian'],['Anak perempuan',v.anakP,1,'Ashabah bil ghair, karena bersama anak laki-laki, perempuan 1 bagian']];
  else if(v.cucuL)ashabah=[['Cucu laki-laki',v.cucuL,2,'Ashabah binafsih, laki-laki 2 bagian'],['Cucu perempuan',v.cucuP,1,'Ashabah bil ghair, karena bersama cucu laki-laki, perempuan 1 bagian']];
  else if(ayahAshabah)ashabah=[['Ayah',1,1,'Ashabah binafsih, karena tidak ada keturunan laki-laki']];
@@ -244,6 +269,7 @@ function hitung(){
  else if(v.pamanSeayah&&!sdrTerhalang)ashabah=[['Paman seayah',v.pamanSeayah,1,'Ashabah binafsih, dibagi rata sesamanya']];
 
  if(sisa>0.000001&&ashabah){
+  ashabahAmbilSisa=true;
   const bobot=ashabah.reduce((s,a)=>s+a[1]*a[2],0);
   const sisaAwal=sisa;
   ashabah.forEach(a=>{
@@ -264,6 +290,7 @@ function hitung(){
   const bukanPasangan=hasil.filter(h=>h.nama!=='Istri'&&h.nama!=='Suami');
   const totalBP=bukanPasangan.reduce((s,h)=>s+h.bagian,0);
   if(totalBP>0){
+   terjadiRadd=true;
    const kurang=1-totalFardhu;
    bukanPasangan.forEach(h=>{h.bagian+=kurang*h.bagian/totalBP;h.keterangan+=' Ditambah radd, karena ada sisa dan tidak ada ashabah yang mengambilnya';});
    catatan.push('Ada sisa dan tidak ada ashabah, sisanya radd kepada pemilik fardhu menurut kadar fardhunya. Suami istri tidak ikut radd.');
@@ -285,7 +312,40 @@ function hitung(){
  const kotak=document.getElementById('hasilKotak'),isi=document.getElementById('hasil');
  kotak.style.display='block';
  if(!hasil.length&&!terhalang.length){isi.innerHTML='<p>Belum ada ahli waris yang diisi.</p>';return;}
- isi.innerHTML='<table class="tabel"><tr><th>Ahli Waris</th><th>Bagian dan Alasannya</th><th>Per Orang</th></tr>'+
+
+ const awal=asalDari(fardhuAwal);
+ const jumlahSahamAwal=awal.saham.reduce((s,x)=>s+x.saham,0);
+ const akhir=asalDari(hasil);
+ let pengaliTashih=1;
+ akhir.saham.forEach(x=>{
+  if(x.saham>0)pengaliTashih=kpk(pengaliTashih,x.jumlah/fpb(x.saham,x.jumlah));
+ });
+ let kotakAsal='<div class="asal"><p class="font-extrabold text-teal-900">Asal Masalah</p>';
+ if(fardhuAwal.length){
+  kotakAsal+='<p><span class="angka-besar">'+awal.asal+'</span></p>';
+  kotakAsal+='<p>Saham pemilik fardhu: '+awal.saham.map(x=>x.nama+' <strong>'+x.saham+'</strong>').join(', ')+'.</p>';
+  kotakAsal+='<p>Jumlah saham fardhu <strong>'+jumlahSahamAwal+'</strong> dari asal masalah <strong>'+awal.asal+'</strong>.</p>';
+  if(jumlahSahamAwal>awal.asal)
+   kotakAsal+='<p>Jumlah saham melebihi asal masalah, maka masalah ini <strong>\'aul</strong>: asal masalah naik dari <strong>'+awal.asal+'</strong> menjadi <strong>'+jumlahSahamAwal+'</strong>.</p>';
+  else if(ashabahAmbilSisa)
+   kotakAsal+='<p>Sisanya <strong>'+(awal.asal-jumlahSahamAwal)+' saham</strong> diambil ashabah.</p>';
+  else if(terjadiRadd)
+   kotakAsal+='<p>Ada sisa <strong>'+(awal.asal-jumlahSahamAwal)+' saham</strong> dan tidak ada ashabah, maka sisanya <strong>radd</strong>. Asal masalah sesudah radd menjadi <strong>'+akhir.asal+'</strong>.</p>';
+  else if(jumlahSahamAwal===awal.asal)
+   kotakAsal+='<p>Sahamnya pas menghabiskan asal masalah, tidak ada sisa dan tidak \'aul.</p>';
+ }else{
+  kotakAsal+='<p><span class="angka-besar">'+akhir.asal+'</span></p>';
+  kotakAsal+='<p>Tidak ada pemilik fardhu, semuanya ashabah. Asal masalahnya dari jumlah bagian ashabah, yaitu <strong>'+akhir.asal+'</strong>.</p>';
+ }
+ if(pengaliTashih>1){
+  kotakAsal+='<p>Ada saham yang tidak habis dibagi jumlah kepalanya, maka ditashih: asal masalah <strong>'+akhir.asal+' × '+pengaliTashih+' = '+(akhir.asal*pengaliTashih)+'</strong>. Saham tiap kelompok sesudah tashih: '+
+   akhir.saham.map(x=>x.nama+' <strong>'+(x.saham*pengaliTashih)+'</strong>'+(x.jumlah>1?' (per orang '+(x.saham*pengaliTashih/x.jumlah)+')':'')).join(', ')+'.</p>';
+ }else if(hasil.length){
+  kotakAsal+='<p>Saham akhir: '+akhir.saham.map(x=>x.nama+' <strong>'+x.saham+'</strong>'+(x.jumlah>1?' (per orang '+(x.saham/x.jumlah)+')':'')).join(', ')+' dari <strong>'+akhir.asal+'</strong>.</p>';
+ }
+ kotakAsal+='</div>';
+
+ isi.innerHTML=kotakAsal+'<table class="tabel"><tr><th>Ahli Waris</th><th>Bagian dan Alasannya</th><th>Per Orang</th></tr>'+
  hasil.map(h=>`<tr><td>${h.nama}${h.jumlah>1?' ('+h.jumlah+' orang)':''}</td><td>${h.keterangan}<br><small>Jumlahnya ${pecahan(h.bagian)} dari harta</small></td><td><strong>${rp(harta*h.bagian/h.jumlah)}</strong></td></tr>`).join('')+
  terhalang.map(t=>`<tr class="terhalang"><td>${t.nama}${t.jumlah>1?' ('+t.jumlah+' orang)':''}</td><td>Terhalang oleh ${t.oleh}, maka tidak mendapat bagian</td><td><strong>Rp 0</strong></td></tr>`).join('')+
  '</table>'+catatan.map(c=>`<p class="mt-2 text-sm text-slate-600">• ${c}</p>`).join('');
