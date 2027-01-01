@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+l<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -17,7 +17,6 @@
 .nomor{width:52px;height:52px;flex:none;border-radius:999px;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(0,0,0,.18)}
 .panah{margin-left:auto;color:#94a3b8;flex:none}
 .info{padding:4px 10px;text-align:center}
-.tombol-kalkulator{display:inline-flex;align-items:center;gap:7px;background:#f59e0b;color:#14532d;font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;margin-left:12px;margin-right:auto;box-shadow:0 6px 14px rgba(0,0,0,.25);white-space:nowrap}
 </style>
 </head>
 <body data-halaman="index">
@@ -32,7 +31,7 @@
 <p class="font-semibold text-slate-600">fi Ahwalil Waratsatil Arba'iniyyah</p>
 </div>
 <p class="relative z-10 mt-4 text-amber-100 font-semibold">Karangan</p>
-<p class="arab relative z-10 text-2xl sm:text-3xl font-bold text-white">الشيخ علي زين العابدين بن الحسيني الشبراوي الشافعي الأزهري</p>
+<p class="arab relative z-10 text-2xl sm:text-3xl font-bold text-white">الشَّيْخ عَلِي زَيْن الْعَابِدِين بْن الْحُسَيْنِي الشَّبْرَاوِي الشَّافِعِي الْأَزْهَرِي</p>
 <p class="relative z-10 font-bold text-white">Syaikh Ali Zainal Abidin bin al-Husaini asy-Syabrawi asy-Syafi'i al-Azhari</p>
 <p class="relative z-10 inline-block bg-green-900 text-white text-xs sm:text-sm font-bold px-5 py-1.5 rounded-full mt-4 shadow">RINGKASAN WARIS MAZHAB SYAFI'I • MUQADDIMAH • 14 BAB • LATIHAN</p>
 </div>
@@ -82,22 +81,6 @@
 </div>
 </main>
 <div id="kaki-web"></div>
-<script src="app.js"></script>
-<script>
-// Tombol kalkulator di samping tulisan FARAIDH paling atas
-(function(){
- const kepala=document.getElementById('kepala-web');
- if(!kepala)return;
- const semua=[...kepala.querySelectorAll('*')];
- const logo=semua.filter(e=>e.textContent.includes('FARAIDH'))
-                 .sort((a,b)=>a.textContent.length-b.textContent.length)[0];
- if(!logo)return;
- const tombol=document.createElement('a');
- tombol.href='kalkulator.html';
- tombol.className='tombol-kalkulator';
- tombol.innerHTML='<i class="fa-solid fa-calculator"></i> Kalkulator';
- logo.after(tombol);
-})();
-</script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
